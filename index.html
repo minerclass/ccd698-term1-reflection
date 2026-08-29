@@ -633,48 +633,121 @@
     }
 
     /* Model 4: Triangulation & Tool Ecology Diagram */
-    .tool-ecology-grid {
+    .tool-ecology {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .tool-instruments {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 1rem;
-      text-align: center;
     }
 
     .tool-card {
       background: var(--bg-surface-elevated);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
       border-radius: 8px;
-      padding: 1.25rem 1rem;
+      padding: 1.1rem 1.15rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      text-align: left;
     }
 
+    .tool-card[data-accent="empirical"] { --accent: var(--cyan); }
+    .tool-card[data-accent="agentic"]   { --accent: var(--purple); }
+
     .tool-card .tool-icon {
-      font-size: 1.75rem;
-      margin-bottom: 0.5rem;
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      color: var(--accent);
+    }
+
+    .tool-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .tool-card h4 {
       font-family: var(--font-mono);
       font-size: 0.85rem;
-      color: var(--gold);
-      margin-bottom: 0.4rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
     }
 
     .tool-card p {
       font-size: 0.82rem;
       color: var(--ink-muted);
-      line-height: 1.4;
+      line-height: 1.45;
+    }
+
+    /* Connector: the instruments are governed, not co-equal with judgment */
+    .ecology-flow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--ink-subtle);
+    }
+
+    .ecology-flow .flow-rule {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+    }
+
+    .ecology-flow .flow-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+
+    .governance-band {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.05rem 1.25rem;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .governance-band .tool-icon {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      color: var(--gold);
+    }
+
+    .governance-band h4 {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+
+    .governance-band p {
+      font-size: 0.85rem;
+      color: var(--ink);
+      line-height: 1.45;
     }
 
     .triangulation-badge {
-      grid-column: 1 / -1;
-      margin-top: 0.5rem;
       padding: 0.6rem;
-      background: var(--gold-dim);
-      border: 1px dashed var(--gold);
+      text-align: center;
+      border: 1px dashed var(--border-accent);
       border-radius: 6px;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--gold);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
     }
 
     /* Print Specifics */
@@ -707,7 +780,7 @@
       .slide-stage {
         padding: 1.25rem 1rem 4.5rem;
       }
-      .quadrant-grid, .friction-matrix-grid, .timeline-comparison, .tool-ecology-grid {
+      .quadrant-grid, .friction-matrix-grid, .timeline-comparison, .tool-instruments {
         grid-template-columns: 1fr;
       }
       .slide-title {
@@ -729,11 +802,11 @@
     </a>
     
     <div class="controls-cluster">
-      <button class="view-toggle-btn active" id="btn-mode-slides" title="Toggle Slides Mode (Key: M)">
-        <span>Deck</span>
-      </button>
-      <button class="view-toggle-btn" id="btn-mode-essay" title="Toggle Essay Reading Mode (Key: M)">
+      <button class="view-toggle-btn active" id="btn-mode-essay" title="Toggle Essay Reading Mode (Key: M)">
         <span>Essay</span>
+      </button>
+      <button class="view-toggle-btn" id="btn-mode-slides" title="Toggle Slides Mode (Key: M)">
+        <span>Deck</span>
       </button>
       <button class="theme-toggle-btn" id="btn-toggle-theme" title="Toggle Theme (Key: T)">
         <span>Theme</span>
@@ -750,7 +823,7 @@
     <!-- ==========================================================
          VIEW 1: PRESENTATION SLIDE DECK
          ========================================================== -->
-    <section class="presentation-view" id="presentation-view">
+    <section class="presentation-view" id="presentation-view" style="display: none;">
       <div class="slide-stage">
         
         <!-- Slide 1: Title -->
@@ -929,22 +1002,59 @@
           <h2 class="slide-title">Human Judgment at the Helm of AI-Assisted Mixed Methods</h2>
           <p class="slide-subtitle">Navigating qualitative-dominant mixed methods using traditional statistical suites alongside ethically managed agentic AI scaffolding.</p>
           
-          <div class="tool-ecology-grid">
-            <div class="tool-card">
-              <div class="tool-icon">📊</div>
-              <h4>Empirical Tools</h4>
-              <p>SPSS &amp; Jamovi for descriptive and exploratory quantitative validation.</p>
+          <div class="tool-ecology">
+            <div class="tool-instruments">
+              <div class="tool-card" data-accent="empirical">
+                <div class="tool-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3.5 20.5h17"/>
+                    <rect x="5" y="11" width="3.6" height="9" rx="1"/>
+                    <rect x="10.2" y="6" width="3.6" height="14" rx="1"/>
+                    <rect x="15.4" y="14" width="3.6" height="6" rx="1"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Empirical Tools</h4>
+                  <p>SPSS &amp; Jamovi for descriptive and exploratory quantitative validation.</p>
+                </div>
+              </div>
+              <div class="tool-card" data-accent="agentic">
+                <div class="tool-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="4.2" r="2.2"/>
+                    <circle cx="4.8" cy="14.5" r="2.2"/>
+                    <circle cx="19.2" cy="14.5" r="2.2"/>
+                    <circle cx="12" cy="20.2" r="1.8"/>
+                    <path d="M10.5 6 6.3 12.7M13.5 6l4.2 6.7M6.5 15.9l3.9 2.9M17.5 15.9l-3.9 2.9"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Agentic AI Scaffolding</h4>
+                  <p>Brainstorming, citation reconciliation, transcript formatting, and synthesis.</p>
+                </div>
+              </div>
             </div>
-            <div class="tool-card">
-              <div class="tool-icon">🤖</div>
-              <h4>Agentic AI Scaffolding</h4>
-              <p>Brainstorming, citation reconciliation, transcript formatting, and synthesis.</p>
+
+            <div class="ecology-flow">
+              <span class="flow-rule"></span>
+              <span class="flow-label">Both remain subordinate to</span>
+              <span class="flow-rule"></span>
             </div>
-            <div class="tool-card">
-              <div class="tool-icon">🧠</div>
-              <h4>Researcher Governance</h4>
-              <p>Human oversight, interpretive coding, ethical audits, and final claims.</p>
+
+            <div class="governance-band">
+              <div class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="7.2"/>
+                  <circle cx="12" cy="12" r="2.4"/>
+                  <path d="M12 4.8V1.9M12 22.1v-2.9M4.8 12H1.9M22.1 12h-2.9M6.9 6.9 4.85 4.85M19.15 19.15 17.1 17.1M6.9 17.1l-2.05 2.05M19.15 4.85 17.1 6.9"/>
+                </svg>
+              </div>
+              <div>
+                <h4>Researcher Governance</h4>
+                <p>Human oversight, interpretive coding, ethical audits, and final claims. The tools inform the analysis; they never author the conclusion.</p>
+              </div>
             </div>
+
             <div class="triangulation-badge">
               Research design as an epistemic commitment: clarifying practice without flattening complexity.
             </div>
@@ -980,7 +1090,7 @@
     <!-- ==========================================================
          VIEW 2: IMMERSIVE DIGITAL ESSAY (SCROLLYTELLING)
          ========================================================== -->
-    <article class="essay-view" id="essay-view">
+    <article class="essay-view active" id="essay-view">
       
       <div class="essay-header">
         <div class="section-numeral">CCD 698 Summer Term &lsquo;26 &middot; Term 1 Reflection</div>
@@ -1140,22 +1250,57 @@
             <div class="model-instruction">Coordinating traditional suites, agentic AI scaffolding, and researcher judgment</div>
           </div>
           
-          <div class="tool-ecology-grid">
-            <div class="tool-card">
-              <div class="tool-icon">📈</div>
-              <h4>Statistical Foundations</h4>
-              <p>SPSS &amp; Jamovi for empirical survey analysis and descriptive validation.</p>
+          <div class="tool-ecology">
+            <div class="tool-instruments">
+              <div class="tool-card" data-accent="empirical">
+                <div class="tool-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3.5 20.5h17"/>
+                    <path d="M5.5 16.8l4.3-5.3 3.4 2.8 5.3-6.6"/>
+                    <circle cx="18.5" cy="7.7" r="1.5"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Statistical Foundations</h4>
+                  <p>SPSS &amp; Jamovi for empirical survey analysis and descriptive validation.</p>
+                </div>
+              </div>
+              <div class="tool-card" data-accent="agentic">
+                <div class="tool-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="4.2" r="2.2"/>
+                    <circle cx="4.8" cy="14.5" r="2.2"/>
+                    <circle cx="19.2" cy="14.5" r="2.2"/>
+                    <circle cx="12" cy="20.2" r="1.8"/>
+                    <path d="M10.5 6 6.3 12.7M13.5 6l4.2 6.7M6.5 15.9l3.9 2.9M17.5 15.9l-3.9 2.9"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Agentic Scaffolding</h4>
+                  <p>AI agents for citation auditing, transcript indexing, and rapid synthesis.</p>
+                </div>
+              </div>
             </div>
-            <div class="tool-card">
-              <div class="tool-icon">⚡</div>
-              <h4>Agentic Scaffolding</h4>
-              <p>AI agents for citation auditing, transcript indexing, and rapid synthesis.</p>
+
+            <div class="ecology-flow">
+              <span class="flow-rule"></span>
+              <span class="flow-label">Both remain subordinate to</span>
+              <span class="flow-rule"></span>
             </div>
-            <div class="tool-card">
-              <div class="tool-icon">🛡️</div>
-              <h4>Human Governance</h4>
-              <p>Researcher judgment, ethical IRB controls, qualitative coding, and final claims.</p>
+
+            <div class="governance-band">
+              <div class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.8 4.9 5.7v5.6c0 4.3 2.9 8.2 7.1 9.9 4.2-1.7 7.1-5.6 7.1-9.9V5.7z"/>
+                  <path d="M8.9 12.1l2.2 2.2 4.1-4.4"/>
+                </svg>
+              </div>
+              <div>
+                <h4>Human Governance</h4>
+                <p>Researcher judgment, ethical IRB controls, qualitative coding, and final claims.</p>
+              </div>
             </div>
+
             <div class="triangulation-badge">
               &ldquo;It reflects beliefs about knowledge, evidence, interpretation, and whose experiences count.&rdquo;
             </div>
@@ -1335,6 +1480,11 @@
     const savedTheme = localStorage.getItem('ccd698_theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
     updateSlideDisplay(1);
+
+    // Essay is the landing view; its progress bar tracks scroll, so start at zero.
+    if (essayView.classList.contains('active')) {
+      progressIndicator.style.width = '0%';
+    }
   </script>
 </body>
 </html>
