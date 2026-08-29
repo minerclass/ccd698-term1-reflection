@@ -26,7 +26,7 @@ Once deployed to GitHub Pages, the immersive experience is available at:
 The application provides a seamless dual-mode experience:
 
 ### 1. Interactive Presentation Deck (`Deck Mode`)
-- **10 Curated Scholarly Slides** covering the reflection's key thematic arcs.
+- **11 Curated Scholarly Slides** covering the reflection's key thematic arcs, including a three-position map of the current school screen-time debate.
 - **Keyboard & Touch Navigation**:
   - `→` / `Space` / `PageDown`: Advance slide
   - `←` / `PageUp`: Previous slide
@@ -42,8 +42,9 @@ The application provides a seamless dual-mode experience:
 - **Interactive Conceptual Models**:
   1. **Four Dimensions of Identity Integration**: Interactive quadrant exploring Personal, Social, Academic, and Professional integration.
   2. **Pedagogical Friction Matrix**: Distinguishing *Productive Friction* (learning-supportive struggle) from *Exclusionary Friction* (procedural/access barriers), alongside the contrast between *Polished Bypassed Artifacts* and *Durable Incomplete Growth*.
-  3. **The Epistemic Transformation (2014 &rarr; 2026)**: Comparative timeline mapping the pivot from seeking firm answers to formulating generative questions and staying with productive uncertainty.
-  4. **Research Tool Ecology & Triangulation**: Qualitative-dominant mixed methods architecture combining traditional statistical suites (Jamovi/SPSS) with researcher-governed agentic AI scaffolding.
+  3. **Screen-Time Debate Map**: Locating Horvath's learning-mechanism critique, Haidt's developmental argument, and Bauschard's institutional diagnosis within the Pedagogical Friction Framework.
+  4. **The Epistemic Transformation (2014 &rarr; 2026)**: Comparative timeline mapping the pivot from seeking firm answers to formulating generative questions and staying with productive uncertainty.
+  5. **Research Tool Ecology & Triangulation**: Qualitative-dominant mixed methods architecture combining traditional statistical suites (Jamovi/SPSS) with researcher-governed agentic AI scaffolding.
 - **Print & PDF Optimization**: Clean print stylesheets for academic submissions, review packets, or handouts.
 
 ---

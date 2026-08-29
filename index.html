@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CCD 698 Summer Term '26 Term 1 Reflection - Doctoral Candidate Micah Miner, Instructor Dr. Terri Jo Smith. A digitally immersive overview exploring purpose, media ecology, pedagogical friction, and the practitioner-scholar journey.">
+  <meta name="description" content="CCD 698 Summer Term '26 Term 1 Reflection - Doctoral Candidate Micah Miner, Instructor Dr. Terri Jo Smith. A digitally immersive overview exploring purpose, media ecology, pedagogical friction, screen-time debates, and the practitioner-scholar journey.">
   <meta name="author" content="Micah J. Miner">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23c9a857'/%3E%3Cpath d='M27 28h46v9H38v14h29v9H38v20H27z' fill='%230e1117'/%3E%3C/svg%3E">
   <title>CCD 698 Term 1 Reflection | Micah Miner</title>
   <style>
     :root {
@@ -424,6 +425,56 @@
       font-weight: 400;
     }
 
+    .ai-disclosure {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 8px 8px 0;
+      padding: 1.25rem 1.5rem;
+      margin: 0 0 3rem;
+    }
+
+    .ai-disclosure h2 {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.65rem;
+    }
+
+    .ai-disclosure p {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .essay-section a {
+      color: var(--teal);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    .essay-section a:hover,
+    .essay-section a:focus-visible {
+      color: var(--gold);
+    }
+
+    .reference-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .reference-list li {
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+      padding-left: 2rem;
+      text-indent: -2rem;
+      overflow-wrap: anywhere;
+    }
+
     /* ==========================================================
        INTERACTIVE CONCEPTUAL MODELS & DIAGRAMS
        ========================================================== */
@@ -779,6 +830,7 @@
     @media (max-width: 768px) {
       .slide-stage {
         padding: 1.25rem 1rem 4.5rem;
+        align-items: flex-start;
       }
       .quadrant-grid, .friction-matrix-grid, .timeline-comparison, .tool-instruments {
         grid-template-columns: 1fr;
@@ -978,8 +1030,34 @@
           </div>
         </div>
 
-        <!-- Slide 8: Performance vs. Durable Learning -->
+        <!-- Slide 8: Applying the Framework to Screen Time -->
         <div class="slide" data-slide="8">
+          <div class="slide-kicker">Public Debate &middot; Fall 2026</div>
+          <h2 class="slide-title">Screen Time Is an Urgent Concern, but an Inadequate Category</h2>
+          <p class="slide-subtitle">Restrictions may protect attention, but minutes alone cannot tell us what a device, platform, or task asks learners to notice, do, avoid, and become.</p>
+
+          <div class="slide-grid">
+            <div class="slide-card">
+              <h4>Learning Mechanism</h4>
+              <p>Horvath argues that classroom technology can weaken sustained attention, effort, and human interaction.</p>
+            </div>
+            <div class="slide-card">
+              <h4>Developmental Ecology</h4>
+              <p>Haidt connects phone-based childhood to displaced sleep, embodied play, independence, and face-to-face relationships.</p>
+            </div>
+            <div class="slide-card">
+              <h4>Institutional Diagnosis</h4>
+              <p>Bauschard warns that restriction can substitute for harder reforms of pedagogy, funding, schedules, and system design.</p>
+            </div>
+          </div>
+
+          <div class="quote-callout">
+            <p>A ban changes infrastructural conditions. It does not determine what intellectual, rhetorical, or human work replaces the device.</p>
+          </div>
+        </div>
+
+        <!-- Slide 9: Performance vs. Durable Learning -->
+        <div class="slide" data-slide="9">
           <div class="slide-kicker">Assessment &amp; Human Judgment</div>
           <h2 class="slide-title">Visible Performance vs. Durable Learning</h2>
           <p class="slide-subtitle">Generative AI creates a severe pedagogical contrast: polished surface output can easily mask cognitive absence.</p>
@@ -996,8 +1074,8 @@
           </div>
         </div>
 
-        <!-- Slide 9: Methodological Realities & AI Triangulation -->
-        <div class="slide" data-slide="9">
+        <!-- Slide 10: Methodological Realities & AI Triangulation -->
+        <div class="slide" data-slide="10">
           <div class="slide-kicker">Methodology &amp; Research Practice</div>
           <h2 class="slide-title">Human Judgment at the Helm of AI-Assisted Mixed Methods</h2>
           <p class="slide-subtitle">Navigating qualitative-dominant mixed methods using traditional statistical suites alongside ethically managed agentic AI scaffolding.</p>
@@ -1061,8 +1139,8 @@
           </div>
         </div>
 
-        <!-- Slide 10: The Lifelong Horizon -->
-        <div class="slide" data-slide="10">
+        <!-- Slide 11: The Lifelong Horizon -->
+        <div class="slide" data-slide="11">
           <div class="slide-kicker">Closing Commitment</div>
           <h2 class="slide-title">The Horizon of Responsible Thinking</h2>
           <p class="slide-subtitle">The doctorate is not a final destination, but an ongoing pledge to intellectual discipline, ethical leadership, and public scholarship.</p>
@@ -1078,7 +1156,7 @@
       <!-- Slide Navigation Footer -->
       <div class="slide-nav-bar">
         <div class="slide-counter">
-          Slide <span id="current-slide-num">1</span> of <span id="total-slides-num">10</span>
+          Slide <span id="current-slide-num">1</span> of <span id="total-slides-num">11</span>
         </div>
         <div class="slide-actions">
           <button class="nav-btn" id="btn-prev-slide" disabled>&#8592; Previous</button>
@@ -1117,6 +1195,11 @@
           </div>
         </div>
       </div>
+
+      <aside class="ai-disclosure" aria-labelledby="ai-disclosure-title">
+        <h2 id="ai-disclosure-title">AI Use Disclosure</h2>
+        <p>I used two AI tools, ChatGPT 5.6 Sol and Claude Opus 5, to help me brainstorm and sort my ideas for this term&rsquo;s paper as I grappled with an ongoing debate around screen time and technology use in K&ndash;12 education. The work began after I finished Jared Cooney Horvath&rsquo;s <em>The Digital Delusion</em>, compared it with Stefan Bauschard&rsquo;s &ldquo;The Screenish Inquisition,&rdquo; revisited Jonathan Haidt&rsquo;s <em>The Anxious Generation</em> and <em>After Babel</em>, and returned to CivicsofTechnology.org, which helped shape my development as a technoskeptical scholar.</p>
+      </aside>
 
       <!-- Section I: The Non-Credential Catalyst -->
       <section class="essay-section">
@@ -1232,6 +1315,18 @@
         <p>
           One of my most important realities of our current milieu has been that the opposite of difficulty is not necessarily learning, and the removal of friction is not necessarily progress. Some friction is productive because it helps students develop understanding, judgment, authorship, resilience, and agency. Other friction is exclusionary because it prevents students from participating without serving a meaningful learning purpose. The educational challenge is more than to preserve difficulty indiscriminately or to make learning completely frictionless. It is to distinguish among different forms of friction and decide what should be preserved, reduced, redesigned, or sequenced.
         </p>
+
+        <p>
+          That distinction became harder to hold this year, not easier. As I finished this term, the public conversation about technology in schools narrowed to a single question about removal. Thirty-eight states and the District of Columbia now require districts to ban or restrict student phones. Jared Cooney Horvath&rsquo;s <em>The Digital Delusion</em> argues that classroom technology harms learning. Jonathan Haidt&rsquo;s work has extended its account of a phone-based childhood into the school day. Stefan Bauschard has answered that the ban is the one education reform capable of passing unanimously because it asks nothing of the adults who designed the system. I do not sit cleanly with any of them, and the friction framework is the reason.
+        </p>
+
+        <p>
+          This tension clarifies pedagogical friction, the construct I have developed in earlier work (Miner, 2026b). A screen may remove exclusionary friction by providing access, translation, communication, or assistive support. The same screen may remove productive friction when it performs the interpretation, composition, judgment, or social negotiation that a learner needed to practice. The relevant question is more than how many minutes students spend looking at screens. Instead, it is about what a particular device, platform, or task asks them to notice, do, avoid, and become. The framework distributes that question across noetic, rhetorical, existential, and infrastructural dimensions, which is why restriction alone rarely satisfies even its advocates. A device ban operates almost entirely at the infrastructural layer. It changes the conditions the institution sets without changing what the work asks of the learner. This reading is consistent with the American Academy of Pediatrics&rsquo; (2026) socioecological approach, which holds that children&rsquo;s digital experiences cannot be understood through screen limits alone, and with Odgers&rsquo;s (2024) caution that causal claims linking broad measures of screen use to adolescent mental health trends remain contested, a caution Haidt disputes directly.
+        </p>
+
+        <p>
+          A defensible school response may include screen-free periods and stronger phone boundaries, but those restrictions have to be joined to richer instruction, intentional technology use, student voice, and attention to the institutional conditions shaping learning and well-being. Otherwise, the policy reproduces at the system level the pattern I have described in students. A polished product can conceal a bypassed learning process, and a decisive-looking policy can conceal a bypassed redesign. Removing a device creates space. It does not determine what educators build in it.
+        </p>
       </section>
 
       <!-- Section IV: Methodological Realities & AI Triangulation -->
@@ -1327,6 +1422,21 @@
         </div>
       </section>
 
+      <section class="essay-section" aria-labelledby="references-heading">
+        <div class="section-numeral">Sources</div>
+        <h2 id="references-heading">References</h2>
+        <ul class="reference-list">
+          <li>American Academy of Pediatrics. (2026). Digital ecosystems, children, and adolescents: Policy statement. <em>Pediatrics, 157</em>(2), e2025075320. <a href="https://doi.org/10.1542/peds.2025-075320">https://doi.org/10.1542/peds.2025-075320</a></li>
+          <li>Bauschard, S. (2026, August 20). The Screenish Inquisition: The newest excuse not to reform education. <em>Education Disrupted: Teaching and Learning in an AI World</em>. <a href="https://stefanbauschard.substack.com/p/the-screenish-inquisition-the-newest">https://stefanbauschard.substack.com/p/the-screenish-inquisition-the-newest</a></li>
+          <li>Haidt, J. (2024). <em>The anxious generation: How the great rewiring of childhood is causing an epidemic of mental illness</em>. Penguin Press.</li>
+          <li>Horvath, J. C. (2025). <em>The digital delusion: How classroom technology harms our kids&rsquo; learning and how to help them thrive again</em> (Updated ed.). Harmony.</li>
+          <li>Miner, M. J. (2026b). When the output looks like learning: Tertiary algorithmicity, unproductive success, and the case for pedagogical friction in K&ndash;12 schools. <em>i.e.: inquiry in education, 18</em>(1), Article 4. <a href="https://digitalcommons.nl.edu/ie/vol18/iss1/4/">https://digitalcommons.nl.edu/ie/vol18/iss1/4/</a></li>
+          <li>Odgers, C. L. (2024). The great rewiring: Is social media really behind an epidemic of teenage mental illness? <em>Nature, 628</em>, 29&ndash;30. <a href="https://doi.org/10.1038/d41586-024-00902-2">https://doi.org/10.1038/d41586-024-00902-2</a></li>
+          <li>Ong, W. J. (1982). <em>Orality and literacy: The technologizing of the word</em>. Methuen.</li>
+          <li>Postman, N. (1992). <em>Technopoly: The surrender of culture to technology</em>. Knopf.</li>
+        </ul>
+      </section>
+
     </article>
   </main>
 
@@ -1335,7 +1445,7 @@
        STATE MANAGEMENT & CONTROLS
        ========================================================== */
     let currentSlide = 1;
-    const totalSlides = 10;
+    const totalSlides = 11;
 
     const presentationView = document.getElementById('presentation-view');
     const essayView = document.getElementById('essay-view');
