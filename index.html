@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CCD 698 Summer Term '26 Term 1 Reflection - Doctoral Candidate Micah Miner, Instructor Dr. Terri Jo Smith. A digitally immersive overview exploring purpose, media ecology, pedagogical friction, and the practitioner-scholar journey.">
+  <meta name="author" content="Micah J. Miner">
+  <title>CCD 698 Term 1 Reflection | Micah Miner</title>
+  <style>
+    :root {
+      --bg: #0e1117;
+      --bg-surface: #161b22;
+      --bg-surface-elevated: #21262d;
+      --border: #30363d;
+      --border-accent: #f0bd45;
+      --ink: #f0f6fc;
+      --ink-muted: #8b949e;
+      --ink-subtle: #6e7681;
+      
+      --gold: #f0bd45;
+      --gold-dim: rgba(240, 189, 69, 0.15);
+      --teal: #56d364;
+      --teal-dim: rgba(86, 211, 100, 0.15);
+      --cyan: #58a6ff;
+      --cyan-dim: rgba(88, 166, 255, 0.15);
+      --rust: #f85149;
+      --rust-dim: rgba(248, 81, 73, 0.15);
+      --purple: #bc8cff;
+      --purple-dim: rgba(188, 140, 255, 0.15);
+      
+      --font-serif: "Georgia", "Merriweather", "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      
+      --transition-smooth: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f8fa;
+      --bg-surface: #ffffff;
+      --bg-surface-elevated: #eaeef2;
+      --border: #d0d7de;
+      --border-accent: #b07d10;
+      --ink: #1f2328;
+      --ink-muted: #57606a;
+      --ink-subtle: #6e7781;
+      
+      --gold: #9a6700;
+      --gold-dim: rgba(154, 103, 0, 0.12);
+      --teal: #1a7f37;
+      --teal-dim: rgba(26, 127, 55, 0.12);
+      --cyan: #0969da;
+      --cyan-dim: rgba(9, 105, 218, 0.12);
+      --rust: #cf222e;
+      --rust-dim: rgba(207, 34, 46, 0.12);
+      --purple: #8250df;
+      --purple-dim: rgba(130, 80, 223, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Top Navigation Bar */
+    header.site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-course {
+      background: var(--gold-dim);
+      color: var(--gold);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      border: 1px solid rgba(240, 189, 69, 0.3);
+    }
+
+    .controls-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .view-toggle-btn, .theme-toggle-btn, .fs-toggle-btn {
+      background: var(--bg-surface-elevated);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition-smooth);
+    }
+
+    .view-toggle-btn:hover, .theme-toggle-btn:hover, .fs-toggle-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .view-toggle-btn.active {
+      background: var(--gold);
+      color: #0e1117;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Progress Indicator */
+    .progress-bar-container {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--border);
+      z-index: 99;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 10%;
+      background: var(--gold);
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Main Container */
+    main {
+      margin-top: 56px;
+      min-height: calc(100vh - 56px);
+      position: relative;
+    }
+
+    /* ==========================================================
+       VIEW MODE 1: PRESENTATION SLIDES
+       ========================================================== */
+    .presentation-view {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 56px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 3rem 5rem;
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1080px;
+      animation: fadeInSlide 0.35s ease forwards;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeInSlide {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .slide-kicker {
+      font-family: var(--font-mono);
+      color: var(--gold);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .slide-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .slide-subtitle {
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      color: var(--ink-muted);
+      margin-bottom: 2rem;
+      max-width: 820px;
+      line-height: 1.5;
+    }
+
+    .slide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .slide-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: var(--transition-smooth);
+    }
+
+    .slide-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .slide-card h4 {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      color: var(--gold);
+    }
+
+    .slide-card p {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .quote-callout {
+      border-left: 3px solid var(--gold);
+      padding: 1.25rem 1.75rem;
+      background: var(--gold-dim);
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+    }
+
+    .quote-callout p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .quote-callout .quote-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-top: 0.5rem;
+      font-style: normal;
+    }
+
+    /* Slide Footer Controls */
+    .slide-nav-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      z-index: 10;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .slide-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-btn {
+      background: var(--bg-surface-elevated);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================
+       VIEW MODE 2: IMMERSIVE DIGITAL ESSAY (SCROLLYTELLING)
+       ========================================================== */
+    .essay-view {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 6rem;
+    }
+
+    .essay-view.active {
+      display: block;
+    }
+
+    .essay-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .essay-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .essay-meta-item .meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .essay-meta-item .meta-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 0.2rem;
+    }
+
+    .essay-section {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-numeral {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .essay-section h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      margin-bottom: 1.25rem;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .essay-section p {
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: var(--ink);
+      margin-bottom: 1.25rem;
+    }
+
+    .essay-section p.lead-paragraph {
+      font-size: 1.22rem;
+      line-height: 1.65;
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    /* ==========================================================
+       INTERACTIVE CONCEPTUAL MODELS & DIAGRAMS
+       ========================================================== */
+    .interactive-model-container {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      margin: 2rem 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .model-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .model-title {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .model-instruction {
+      font-size: 0.78rem;
+      color: var(--ink-subtle);
+      font-family: var(--font-mono);
+    }
+
+    /* Model 1: Four Quadrants of Identity Integration */
+    .quadrant-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .quadrant-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .quadrant-card:hover, .quadrant-card.selected {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      background: var(--bg-surface-elevated);
+    }
+
+    .quadrant-card.selected {
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .quadrant-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .tag-personal { background: var(--purple-dim); color: var(--purple); }
+    .tag-social { background: var(--cyan-dim); color: var(--cyan); }
+    .tag-academic { background: var(--teal-dim); color: var(--teal); }
+    .tag-professional { background: var(--gold-dim); color: var(--gold); }
+
+    .quadrant-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+
+    .quadrant-card p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .quadrant-deep-dive {
+      margin-top: 1rem;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-size: 0.95rem;
+      color: var(--ink);
+      line-height: 1.5;
+      display: none;
+    }
+
+    /* Model 2: Pedagogical Friction & Performance Matrix */
+    .friction-matrix-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .friction-quadrant {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      background: var(--bg-surface-elevated);
+    }
+
+    .friction-quadrant.productive {
+      border-left: 4px solid var(--teal);
+    }
+
+    .friction-quadrant.exclusionary {
+      border-left: 4px solid var(--rust);
+    }
+
+    .friction-quadrant.bypassed {
+      border-left: 4px solid var(--purple);
+    }
+
+    .friction-quadrant.durable {
+      border-left: 4px solid var(--gold);
+    }
+
+    .friction-quadrant h4 {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .friction-quadrant.productive h4 { color: var(--teal); }
+    .friction-quadrant.exclusionary h4 { color: var(--rust); }
+    .friction-quadrant.bypassed h4 { color: var(--purple); }
+    .friction-quadrant.durable h4 { color: var(--gold); }
+
+    .friction-quadrant p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Model 3: Epistemic Shift Interactive Slider */
+    .timeline-comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    .timeline-col {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .timeline-col.origin {
+      border-top: 3px solid var(--ink-subtle);
+    }
+
+    .timeline-col.horizon {
+      border-top: 3px solid var(--gold);
+    }
+
+    .timeline-col h4 {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-col.origin h4 { color: var(--ink-muted); }
+    .timeline-col.horizon h4 { color: var(--gold); }
+
+    .timeline-list {
+      list-style: none;
+    }
+
+    .timeline-list li {
+      position: relative;
+      padding-left: 1.25rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .timeline-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    /* Model 4: Triangulation & Tool Ecology Diagram */
+    .tool-ecology-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .tool-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1rem;
+    }
+
+    .tool-card .tool-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tool-card h4 {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .tool-card p {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .triangulation-badge {
+      grid-column: 1 / -1;
+      margin-top: 0.5rem;
+      padding: 0.6rem;
+      background: var(--gold-dim);
+      border: 1px dashed var(--gold);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--gold);
+    }
+
+    /* Print Specifics */
+    @media print {
+      header.site-header, .progress-bar-container, .slide-nav-bar, .controls-cluster {
+        display: none !important;
+      }
+      body, html {
+        background: #ffffff !important;
+        color: #000000 !important;
+        overflow: visible !important;
+      }
+      .presentation-view {
+        display: none !important;
+      }
+      .essay-view {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .interactive-model-container {
+        border: 1px solid #999 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .slide-stage {
+        padding: 1.25rem 1rem 4.5rem;
+      }
+      .quadrant-grid, .friction-matrix-grid, .timeline-comparison, .tool-ecology-grid {
+        grid-template-columns: 1fr;
+      }
+      .slide-title {
+        font-size: 1.85rem;
+      }
+      .brand span.subtext {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="site-header">
+    <a href="#" class="brand">
+      <span class="badge-course">CCD 698</span>
+      <span>Term 1 Reflection <span class="subtext" style="color: var(--ink-subtle); font-weight: normal;">| Micah Miner</span></span>
+    </a>
+    
+    <div class="controls-cluster">
+      <button class="view-toggle-btn active" id="btn-mode-slides" title="Toggle Slides Mode (Key: M)">
+        <span>Deck</span>
+      </button>
+      <button class="view-toggle-btn" id="btn-mode-essay" title="Toggle Essay Reading Mode (Key: M)">
+        <span>Essay</span>
+      </button>
+      <button class="theme-toggle-btn" id="btn-toggle-theme" title="Toggle Theme (Key: T)">
+        <span>Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progress-indicator"></div>
+  </div>
+
+  <main>
+    <!-- ==========================================================
+         VIEW 1: PRESENTATION SLIDE DECK
+         ========================================================== -->
+    <section class="presentation-view" id="presentation-view">
+      <div class="slide-stage">
+        
+        <!-- Slide 1: Title -->
+        <div class="slide active" data-slide="1">
+          <div class="slide-kicker">CCD 698 &middot; Summer Term &lsquo;26 &middot; Term 1 Reflection</div>
+          <h1 class="slide-title">Integrating Purpose, Pedagogical Friction, and the Practitioner-Scholar Journey</h1>
+          <p class="slide-subtitle">A sustained reflection on intellectual depth, theoretical grounding, media ecology, and leadership at the intersection of AI and public education.</p>
+          
+          <div class="quote-callout">
+            <p>&ldquo;Pursuing the doctorate was not an attempt to reinvent myself. It was an attempt to integrate the different strands of my experience into a more coherent sense of purpose.&rdquo;</p>
+            <div class="quote-meta">Doctoral Candidate: Micah Miner &middot; Instructor: Dr. Terri Jo Smith</div>
+          </div>
+        </div>
+
+        <!-- Slide 2: The Non-Credential Catalyst -->
+        <div class="slide" data-slide="2">
+          <div class="slide-kicker">Origin &amp; Purpose</div>
+          <h2 class="slide-title">Beyond the Credential: An Intellectual Catalyst</h2>
+          <p class="slide-subtitle">Starting in 2014, this degree was intentionally chosen without an administrative certificate&mdash;demanding scholarly rigor over compliance.</p>
+          
+          <div class="slide-grid">
+            <div class="slide-card">
+              <h4>Practical Experience</h4>
+              <p>Accumulated over years as teacher, department chair, instructional tech coach, assistant principal, and district curriculum leader.</p>
+            </div>
+            <div class="slide-card">
+              <h4>Theoretical Grounding</h4>
+              <p>Seeking research skills, scholarly discipline, and conceptual frameworks to examine leadership experience critically.</p>
+            </div>
+            <div class="slide-card">
+              <h4>Systemic Coherence</h4>
+              <p>Connecting technology, curriculum, learning, policy, equity, leadership, and the broader purposes of public education.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: Four Dimensions of Identity -->
+        <div class="slide" data-slide="3">
+          <div class="slide-kicker">Identity Architecture</div>
+          <h2 class="slide-title">Four Dimensions of Purposeful Integration</h2>
+          <p class="slide-subtitle">Synthesizing fragmented professional roles into an integrated practitioner-scholar identity.</p>
+          
+          <div class="quadrant-grid">
+            <div class="quadrant-card" onclick="highlightQuadrant(this)">
+              <span class="quadrant-tag tag-personal">Personal</span>
+              <h4>Sustained Intellectual Challenge</h4>
+              <p>Completing a deep project and harmonizing teacher, director, writer, and researcher identities.</p>
+            </div>
+            <div class="quadrant-card" onclick="highlightQuadrant(this)">
+              <span class="quadrant-tag tag-social">Social</span>
+              <h4>Democratic Public Purpose</h4>
+              <p>Challenging novelty and commercial hype; asking what technology supports, bypasses, and who bears costs.</p>
+            </div>
+            <div class="quadrant-card" onclick="highlightQuadrant(this)">
+              <span class="quadrant-tag tag-academic">Academic</span>
+              <h4>Media Ecology &amp; Cognition</h4>
+              <p>Studying Postman, Ong, and Stiegler to explore how tertiary algorithmicity reshapes consciousness and agency.</p>
+            </div>
+            <div class="quadrant-card" onclick="highlightQuadrant(this)">
+              <span class="quadrant-tag tag-professional">Professional</span>
+              <h4>Responsible Infrastructure</h4>
+              <p>Grounding leadership in rigorous arguments, empirical evidence, and humble listening across school communities.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Fundamental Social Questions -->
+        <div class="slide" data-slide="4">
+          <div class="slide-kicker">Social Impact &amp; Public Scholarship</div>
+          <h2 class="slide-title">Challenging the Inevitability Narrative</h2>
+          <p class="slide-subtitle">Too many technology adoptions are driven by novelty, efficiency, fear, or market pressure. Scholarship must ask harder questions.</p>
+          
+          <div class="slide-grid">
+            <div class="slide-card">
+              <h4>What Learning Is Supported?</h4>
+              <p>Investigating whether tools deepen conceptual inquiry or merely accelerate mechanical production.</p>
+            </div>
+            <div class="slide-card">
+              <h4>What Thinking Is Bypassed?</h4>
+              <p>Identifying the cognitive, rhetorical, and evaluative struggles that algorithmic generation displaces.</p>
+            </div>
+            <div class="slide-card">
+              <h4>Who Benefits &amp; Who Bears Cost?</h4>
+              <p>Scrutinizing student privacy, algorithmic bias, democratic agency, and educator judgment.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 5: Theoretical Foundations -->
+        <div class="slide" data-slide="5">
+          <div class="slide-kicker">Theoretical Lineage</div>
+          <h2 class="slide-title">Media Ecology, Consciousness &amp; Tertiary Algorithmicity</h2>
+          <p class="slide-subtitle">Grounding the study in thinkers who treat technology as an ecological environment rather than a neutral apparatus.</p>
+          
+          <div class="slide-grid">
+            <div class="slide-card">
+              <h4>Neil Postman</h4>
+              <p>Every technology involves tradeoffs, carries embedded biases, and redistributes benefits and burdens unequally.</p>
+            </div>
+            <div class="slide-card">
+              <h4>Walter J. Ong</h4>
+              <p>Transformations in communication technologies fundamentally reorganize human consciousness and social structures.</p>
+            </div>
+            <div class="slide-card">
+              <h4>Tertiary Algorithmicity</h4>
+              <p>Examining what occurs when generative AI no longer just transmits human expression, but creates it with and for us.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 6: The Epistemic Shift -->
+        <div class="slide" data-slide="6">
+          <div class="slide-kicker">Epistemic Growth</div>
+          <h2 class="slide-title">From Firmer Answers to Formulating Better Questions</h2>
+          <p class="slide-subtitle">How doctoral study transformed motivations from technical implementation to staying with productive uncertainty.</p>
+          
+          <div class="timeline-comparison">
+            <div class="timeline-col origin">
+              <h4>Initial Motivation (2014)</h4>
+              <ul class="timeline-list">
+                <li>Seeking firm answers and definitive frameworks</li>
+                <li>Focus on technology integration and tool adoption</li>
+                <li>Viewing research as a mechanical verification procedure</li>
+              </ul>
+            </div>
+            <div class="timeline-col horizon">
+              <h4>Refined Motivation (2026)</h4>
+              <ul class="timeline-list">
+                <li>Formulating generative questions and dwelling in uncertainty</li>
+                <li>Investigating conditions under which AI supports or undermines learning</li>
+                <li>Asking what intellectual work AI enters vs. what it allows students to avoid</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 7: The Core Milestone: Pedagogical Friction -->
+        <div class="slide" data-slide="7">
+          <div class="slide-kicker">Core Theoretical Construct</div>
+          <h2 class="slide-title">Productive vs. Exclusionary Friction</h2>
+          <p class="slide-subtitle">&ldquo;The opposite of difficulty is not necessarily learning, and the removal of friction is not necessarily progress.&rdquo;</p>
+          
+          <div class="friction-matrix-grid">
+            <div class="friction-quadrant productive">
+              <h4>Productive Friction</h4>
+              <p>Learning-supportive struggle that cultivates deep understanding, judgment, authorship, resilience, and intellectual agency.</p>
+            </div>
+            <div class="friction-quadrant exclusionary">
+              <h4>Exclusionary Friction</h4>
+              <p>Administrative, procedural, or discriminatory barriers that block student participation without any educational benefit.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 8: Performance vs. Durable Learning -->
+        <div class="slide" data-slide="8">
+          <div class="slide-kicker">Assessment &amp; Human Judgment</div>
+          <h2 class="slide-title">Visible Performance vs. Durable Learning</h2>
+          <p class="slide-subtitle">Generative AI creates a severe pedagogical contrast: polished surface output can easily mask cognitive absence.</p>
+          
+          <div class="friction-matrix-grid">
+            <div class="friction-quadrant bypassed">
+              <h4>The Polished, Bypassed Product</h4>
+              <p>A flawless synthetic output generated without cognitive struggle, concealing a completely bypassed learning process.</p>
+            </div>
+            <div class="friction-quadrant durable">
+              <h4>The Difficult, Incomplete Growth</h4>
+              <p>An imperfect, authentic student draft that reflects genuine cognitive struggle, internal synthesis, and durable retention.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 9: Methodological Realities & AI Triangulation -->
+        <div class="slide" data-slide="9">
+          <div class="slide-kicker">Methodology &amp; Research Practice</div>
+          <h2 class="slide-title">Human Judgment at the Helm of AI-Assisted Mixed Methods</h2>
+          <p class="slide-subtitle">Navigating qualitative-dominant mixed methods using traditional statistical suites alongside ethically managed agentic AI scaffolding.</p>
+          
+          <div class="tool-ecology-grid">
+            <div class="tool-card">
+              <div class="tool-icon">📊</div>
+              <h4>Empirical Tools</h4>
+              <p>SPSS &amp; Jamovi for descriptive and exploratory quantitative validation.</p>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon">🤖</div>
+              <h4>Agentic AI Scaffolding</h4>
+              <p>Brainstorming, citation reconciliation, transcript formatting, and synthesis.</p>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon">🧠</div>
+              <h4>Researcher Governance</h4>
+              <p>Human oversight, interpretive coding, ethical audits, and final claims.</p>
+            </div>
+            <div class="triangulation-badge">
+              Research design as an epistemic commitment: clarifying practice without flattening complexity.
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 10: The Lifelong Horizon -->
+        <div class="slide" data-slide="10">
+          <div class="slide-kicker">Closing Commitment</div>
+          <h2 class="slide-title">The Horizon of Responsible Thinking</h2>
+          <p class="slide-subtitle">The doctorate is not a final destination, but an ongoing pledge to intellectual discipline, ethical leadership, and public scholarship.</p>
+          
+          <div class="quote-callout">
+            <p>&ldquo;I began with the hope of becoming more knowledgeable. I now believe the deeper achievement is becoming more responsible for the questions I ask, the claims I make, the people affected by those claims, and the ways scholarship enters professional and public life.&rdquo;</p>
+            <div class="quote-meta">Micah J. Miner &middot; National Louis University &middot; CCD 698</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Slide Navigation Footer -->
+      <div class="slide-nav-bar">
+        <div class="slide-counter">
+          Slide <span id="current-slide-num">1</span> of <span id="total-slides-num">10</span>
+        </div>
+        <div class="slide-actions">
+          <button class="nav-btn" id="btn-prev-slide" disabled>&#8592; Previous</button>
+          <button class="nav-btn" id="btn-next-slide">Next &#8594;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         VIEW 2: IMMERSIVE DIGITAL ESSAY (SCROLLYTELLING)
+         ========================================================== -->
+    <article class="essay-view" id="essay-view">
+      
+      <div class="essay-header">
+        <div class="section-numeral">CCD 698 Summer Term &lsquo;26 &middot; Term 1 Reflection</div>
+        <h1 style="font-family: var(--font-serif); font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.15; margin-bottom: 1rem;">
+          Integrating Purpose, Pedagogical Friction, and the Practitioner-Scholar Journey
+        </h1>
+        
+        <div class="essay-meta-grid">
+          <div class="essay-meta-item">
+            <div class="meta-label">Doctoral Candidate</div>
+            <div class="meta-value">Micah J. Miner</div>
+          </div>
+          <div class="essay-meta-item">
+            <div class="meta-label">Course &amp; Term</div>
+            <div class="meta-value">CCD 698 &middot; Summer 2026 (Term 1)</div>
+          </div>
+          <div class="essay-meta-item">
+            <div class="meta-label">Course Instructor</div>
+            <div class="meta-value">Dr. Terri Jo Smith</div>
+          </div>
+          <div class="essay-meta-item">
+            <div class="meta-label">Academic Program</div>
+            <div class="meta-value">Ed.D. in Curriculum, Advocacy &amp; Policy (NLU)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section I: The Non-Credential Catalyst -->
+      <section class="essay-section">
+        <div class="section-numeral">Section I</div>
+        <h2>Beyond the Credential: An Intellectual Catalyst</h2>
+        
+        <p class="lead-paragraph">
+          When I decided to pursue a doctorate, I wanted to do more than just get another credential or professional title. This is the only degree I pursued that did not have a state K-12 teaching certificate because I wanted it to be different. I started this journey in 2014 when I was serving as an assistant principal. Even though life led to me taking a break in my doctoral journey, I always knew that I wanted to bring greater intellectual depth and coherence to work I had already been doing for many years as a teacher, department chair, technology coach, assistant principal.
+        </p>
+        
+        <p>
+          The doctoral courses, fellow students and professors served as a catalyst that led me to be more prepared and thoughtful in my various roles including being a district leader, writer, and advocate for public education. I had accumulated considerable practical experiences, but I wanted the theoretical grounding, research skills, and scholarly discipline to examine that experience more carefully. I hoped doctoral study would help me connect areas that are too often treated separately, including technology, curriculum, learning, policy, equity, leadership, and the broader purposes of public education.
+        </p>
+      </section>
+
+      <!-- Section II: Four Dimensions of Identity -->
+      <section class="essay-section">
+        <div class="section-numeral">Section II</div>
+        <h2>Four Dimensions of Purposeful Integration</h2>
+        
+        <p>
+          Personally, I wanted to challenge myself by completing a sustained and meaningful intellectual project. I also wanted to bring together parts of my professional identity that had sometimes felt fragmented. I did not see myself only as a technology director, curriculum leader, writer, former classroom teacher, or researcher. I wanted to understand how those identities could inform one another. In that sense, pursuing the doctorate was not an attempt to reinvent myself. It was an attempt to integrate the different strands of my experience into a more coherent sense of purpose.
+        </p>
+
+        <!-- Interactive Model 1 -->
+        <div class="interactive-model-container">
+          <div class="model-header">
+            <div class="model-title">Interactive Model: Four Dimensions of Integration</div>
+            <div class="model-instruction">Click each quadrant to explore the integrated strands</div>
+          </div>
+          
+          <div class="quadrant-grid">
+            <div class="quadrant-card selected" onclick="updateModelDetails(this, 'personal')">
+              <span class="quadrant-tag tag-personal">Personal</span>
+              <h4>Identity Integration</h4>
+              <p>Harmonizing fragmented roles into a unified intellectual identity.</p>
+            </div>
+            <div class="quadrant-card" onclick="updateModelDetails(this, 'social')">
+              <span class="quadrant-tag tag-social">Social</span>
+              <h4>Public Scholarship</h4>
+              <p>Asking who benefits, who bears costs, and defending democratic agency.</p>
+            </div>
+            <div class="quadrant-card" onclick="updateModelDetails(this, 'academic')">
+              <span class="quadrant-tag tag-academic">Academic</span>
+              <h4>Media Ecology</h4>
+              <p>Analyzing tertiary algorithmicity, Postman, Ong, and cognitive shifts.</p>
+            </div>
+            <div class="quadrant-card" onclick="updateModelDetails(this, 'professional')">
+              <span class="quadrant-tag tag-professional">Professional</span>
+              <h4>Ethical Leadership</h4>
+              <p>Leading responsibly at the intersection of infrastructure and public purpose.</p>
+            </div>
+          </div>
+
+          <div class="quadrant-deep-dive" id="model-deep-dive" style="display: block;">
+            <strong>Personal Integration:</strong> Completing a sustained intellectual project not to reinvent oneself, but to synthesize the teacher, tech coach, assistant principal, director, and writer identities into an authentic, coherent practitioner-scholar purpose.
+          </div>
+        </div>
+
+        <p>
+          Socially, I hoped to contribute to better public conversations about education and technology. Too many technology decisions are driven by novelty, efficiency, fear, commercial pressure, or the assumption that technological or curricular change is inevitable. I wanted to help educators and school leaders ask more fundamental questions. What kind of learning does a technology support? What does it bypass? Who benefits from its use? Who bears the costs? What happens to student agency, educator judgment, privacy, equity, and democratic participation when various technologies and curricular choices are used with students? I wanted my scholarship to be useful beyond the university and to contribute to the work of teachers, administrators, policymakers, school boards, and communities.
+        </p>
+
+        <p>
+          Academically, I wanted to understand more deeply how technologies, media, and pedagogy shape human thought, language, authorship, and learning. Neil Postman became an important intellectual influence because he insisted that every technology involves tradeoffs, carries assumptions, distributes benefits and burdens unevenly, and eventually begins to appear natural or inevitable. Walter Ong’s work in media ecology gave me another way to understand how transformations in communication can reorganize consciousness itself. These influences eventually contributed to my work on tertiary algorithmicity and pedagogical friction. They helped me investigate what happens when algorithmic systems no longer just distribute or organize human expression, but increasingly generate it with us and for us.
+        </p>
+
+        <p>
+          Professionally, I hoped the doctorate would strengthen my ability to lead responsibly at the intersection of infrastructure, curriculum, and public purpose. I wanted to become a better district leader, writer, teacher of adults, policy advocate, and public scholar. I did not believe that earning a doctorate would automatically grant me authority. I hoped the process would teach me to make better arguments, examine evidence more carefully, recognize the limitations of my claims, and listen more closely to perspectives beyond my own experience.
+        </p>
+
+        <p>
+          During the last part of my doctoral absence before I returned to the coursework, I completed my first book, <em>AI Goes to School</em>. This led to many new opportunities to speak with organizations and districts as well as provided the momentum to lead me to my current role as the Director of Innovation and Technology for Beach Park District 3 after many years of serving as both the district instructional technology and social studies curriculum leader for Maywood 89.
+        </p>
+      </section>
+
+      <!-- Section III: The Epistemic Shift -->
+      <section class="essay-section">
+        <div class="section-numeral">Section III</div>
+        <h2>The Epistemic Transformation: Formulating Better Questions</h2>
+        
+        <p>
+          My goals and motivations have changed over the past few years. When I began, I think I hoped doctoral study would help me find firmer answers. Instead, it has taught me to formulate better questions and remain with uncertainty longer. My focus has also shifted from technology integration toward the deeper conditions under which technology supports or undermines learning. Generative AI accelerated that change. The central question is no longer simply whether schools should use AI. The more important question is what kinds of intellectual, rhetorical, and human work AI helps learners enter, and what kinds of work it allows them to avoid.
+        </p>
+
+        <!-- Interactive Model 2: Pedagogical Friction Matrix -->
+        <div class="interactive-model-container">
+          <div class="model-header">
+            <div class="model-title">Interactive Model: Pedagogical Friction &amp; Learning Durability</div>
+            <div class="model-instruction">Examine the distinctions between productive struggle and bypassed performance</div>
+          </div>
+          
+          <div class="friction-matrix-grid">
+            <div class="friction-quadrant productive">
+              <h4>Productive Friction</h4>
+              <p>Essential cognitive resistance that enables students to develop understanding, judgment, authorship, resilience, and democratic agency.</p>
+            </div>
+            <div class="friction-quadrant exclusionary">
+              <h4>Exclusionary Friction</h4>
+              <p>Barriers, confusing systems, or punitive compliance gates that prevent participation without serving any meaningful learning purpose.</p>
+            </div>
+            <div class="friction-quadrant bypassed">
+              <h4>Polished Bypassed Performance</h4>
+              <p>A superficially flawless synthetic output that conceals a completely bypassed intellectual and developmental process.</p>
+            </div>
+            <div class="friction-quadrant durable">
+              <h4>Durable Incomplete Growth</h4>
+              <p>A messy, difficult, authentic performance that reflects genuine cognitive grappling, retention, and durable intellectual growth.</p>
+            </div>
+          </div>
+        </div>
+
+        <p>
+          One of my most important realities of our current milieu has been that the opposite of difficulty is not necessarily learning, and the removal of friction is not necessarily progress. Some friction is productive because it helps students develop understanding, judgment, authorship, resilience, and agency. Other friction is exclusionary because it prevents students from participating without serving a meaningful learning purpose. The educational challenge is more than to preserve difficulty indiscriminately or to make learning completely frictionless. It is to distinguish among different forms of friction and decide what should be preserved, reduced, redesigned, or sequenced.
+        </p>
+      </section>
+
+      <!-- Section IV: Methodological Realities & AI Triangulation -->
+      <section class="essay-section">
+        <div class="section-numeral">Section IV</div>
+        <h2>Research Craft: Mixed Methods and Managed AI Scaffolding</h2>
+        
+        <p>
+          I have learned much of what I hoped to learn, although not always in the form I expected. I have learned how theory can clarify problems of practice without reducing their complexity. I have learned that research design is complex, especially the mixed methods research I am doing for my dissertation. For me it is a technical procedure that includes using coding and generative AI and agentic AI tools in addition to more traditional tools like Jamovi and SPSS that work in tandem and with my oversight and management to support brainstorming, triangulation, and research.
+        </p>
+
+        <!-- Interactive Model 3: Research Tool Ecology -->
+        <div class="interactive-model-container">
+          <div class="model-header">
+            <div class="model-title">Interactive Model: Epistemic &amp; Methodological Triangulation</div>
+            <div class="model-instruction">Coordinating traditional suites, agentic AI scaffolding, and researcher judgment</div>
+          </div>
+          
+          <div class="tool-ecology-grid">
+            <div class="tool-card">
+              <div class="tool-icon">📈</div>
+              <h4>Statistical Foundations</h4>
+              <p>SPSS &amp; Jamovi for empirical survey analysis and descriptive validation.</p>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon">⚡</div>
+              <h4>Agentic Scaffolding</h4>
+              <p>AI agents for citation auditing, transcript indexing, and rapid synthesis.</p>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon">🛡️</div>
+              <h4>Human Governance</h4>
+              <p>Researcher judgment, ethical IRB controls, qualitative coding, and final claims.</p>
+            </div>
+            <div class="triangulation-badge">
+              &ldquo;It reflects beliefs about knowledge, evidence, interpretation, and whose experiences count.&rdquo;
+            </div>
+          </div>
+        </div>
+
+        <p>
+          I enjoy using new and more traditional academic tools to check and validate the research to expand my synthesis for ideas, writing, and implications. It reflects beliefs about knowledge, evidence, interpretation, and whose experiences count. I already knew that visible performance is not the same as durable learning, but as an analog person who transitioned to digital tools and now at the forefront of artificial intelligence, the contrast and pedagogical impact of this transition is enormous. We need great people from across the world and disciplines to help us guide it and apply guardrails so our current K-12 students can have a strong set of knowledge and skills to help the next generation. A polished product can conceal a bypassed learning process, while an incomplete or difficult performance can represent genuine intellectual growth.
+        </p>
+      </section>
+
+      <!-- Section V: Surprises, Disappointments & The Horizon -->
+      <section class="essay-section">
+        <div class="section-numeral">Section V</div>
+        <h2>Surprises, Disappointments, and the Lifelong Horizon</h2>
+        
+        <p>
+          There have been surprises and disappointments. I have been surprised by how generative, authentic, and organic the work became. A set of research questions grew into articles, interactive websites, presentations, conceptual frameworks, professional learning, and new connections between scholarship and district practice. I have been disappointed by how quickly educational technology can outpace institutional reflection and by how often convenience, efficiency, and visible output receive more attention than learning, privacy, equity, or human development. I have also learned that scholarly progress is rarely linear. Ideas require revision, methods require humility, and meaningful work often advances more slowly than expected.
+        </p>
+
+        <div class="quote-callout">
+          <p>&ldquo;I always knew that the doctorate is not a final destination or proof that I have mastered a body of knowledge, however when this dissertation journey ends, I will continue my research, writing, and knowledge, and continue to leverage AI tools and AI agents to help me grapple with the next set of professional and academic challenges in my next stage. I am committed to always becoming a more disciplined and responsible thinker. I began with the hope of becoming more knowledgeable. I now believe the deeper achievement is becoming more responsible for the questions I ask, the claims I make, the people affected by those claims, and the ways scholarship enters professional and public life.&rdquo;</p>
+          <div class="quote-meta">&mdash; Micah Miner, CCD 698 Term 1 Reflection</div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <script>
+    /* ==========================================================
+       STATE MANAGEMENT & CONTROLS
+       ========================================================== */
+    let currentSlide = 1;
+    const totalSlides = 10;
+
+    const presentationView = document.getElementById('presentation-view');
+    const essayView = document.getElementById('essay-view');
+    const progressIndicator = document.getElementById('progress-indicator');
+    const currentSlideNumEl = document.getElementById('current-slide-num');
+    const totalSlidesNumEl = document.getElementById('total-slides-num');
+    const btnPrevSlide = document.getElementById('btn-prev-slide');
+    const btnNextSlide = document.getElementById('btn-next-slide');
+
+    const btnModeSlides = document.getElementById('btn-mode-slides');
+    const btnModeEssay = document.getElementById('btn-mode-essay');
+    const btnToggleTheme = document.getElementById('btn-toggle-theme');
+
+    function updateSlideDisplay(slideNum) {
+      if (slideNum < 1) slideNum = 1;
+      if (slideNum > totalSlides) slideNum = totalSlides;
+      currentSlide = slideNum;
+
+      document.querySelectorAll('.slide').forEach(slide => {
+        slide.classList.remove('active');
+        if (parseInt(slide.getAttribute('data-slide')) === currentSlide) {
+          slide.classList.add('active');
+        }
+      });
+
+      currentSlideNumEl.textContent = currentSlide;
+      btnPrevSlide.disabled = (currentSlide === 1);
+      btnNextSlide.disabled = (currentSlide === totalSlides);
+
+      const progressPercent = (currentSlide / totalSlides) * 100;
+      progressIndicator.style.width = `${progressPercent}%`;
+    }
+
+    function setViewMode(mode) {
+      if (mode === 'slides') {
+        presentationView.style.display = 'flex';
+        essayView.classList.remove('active');
+        btnModeSlides.classList.add('active');
+        btnModeEssay.classList.remove('active');
+        progressIndicator.style.width = `${(currentSlide / totalSlides) * 100}%`;
+      } else {
+        presentationView.style.display = 'none';
+        essayView.classList.add('active');
+        btnModeSlides.classList.remove('active');
+        btnModeEssay.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('ccd698_theme', newTheme);
+    }
+
+    // Interactive Model Details
+    const modelDetailsData = {
+      personal: "<strong>Personal Integration:</strong> Completing a sustained intellectual project not to reinvent oneself, but to synthesize the teacher, tech coach, assistant principal, director, and writer identities into an authentic, coherent practitioner-scholar purpose.",
+      social: "<strong>Social Purpose:</strong> Interrogating novelty and commercial pressure; asking what learning technologies support, what they bypass, who benefits, who bears costs, and defending student privacy, educator judgment, and democratic participation.",
+      academic: "<strong>Academic Foundations:</strong> Rooted in Neil Postman's tradeoffs, Walter Ong's media ecology, and Bernard Stiegler's mnemotechnics to analyze how tertiary algorithmicity transforms human language, consciousness, and cognition.",
+      professional: "<strong>Professional Leadership:</strong> Leading responsibly at the intersection of infrastructure, curriculum, and public purpose; cultivating the humility to examine evidence critically, test claims, and listen across diverse school communities."
+    };
+
+    function updateModelDetails(card, dimension) {
+      document.querySelectorAll('.quadrant-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      const container = document.getElementById('model-deep-dive');
+      container.innerHTML = modelDetailsData[dimension] || "";
+      container.style.display = 'block';
+    }
+
+    function highlightQuadrant(card) {
+      document.querySelectorAll('.quadrant-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+    }
+
+    /* Event Listeners */
+    btnPrevSlide.addEventListener('click', () => updateSlideDisplay(currentSlide - 1));
+    btnNextSlide.addEventListener('click', () => updateSlideDisplay(currentSlide + 1));
+    btnModeSlides.addEventListener('click', () => setViewMode('slides'));
+    btnModeEssay.addEventListener('click', () => setViewMode('essay'));
+    btnToggleTheme.addEventListener('click', toggleTheme);
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (presentationView.style.display !== 'none') {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          updateSlideDisplay(currentSlide + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          updateSlideDisplay(currentSlide - 1);
+        } else if (e.key === 'Home') {
+          updateSlideDisplay(1);
+        } else if (e.key === 'End') {
+          updateSlideDisplay(totalSlides);
+        }
+      }
+      
+      if (e.key === 't' || e.key === 'T') {
+        toggleTheme();
+      } else if (e.key === 'm' || e.key === 'M') {
+        const isSlides = presentationView.style.display !== 'none';
+        setViewMode(isSlides ? 'essay' : 'slides');
+      } else if (e.key === 'f' || e.key === 'F') {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+    });
+
+    // Touch Swipe Support for Presentation
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    presentationView.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    presentationView.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 50) {
+        updateSlideDisplay(currentSlide + 1); // Swipe Left
+      }
+      if (touchEndX - touchStartX > 50) {
+        updateSlideDisplay(currentSlide - 1); // Swipe Right
+      }
+    }, { passive: true });
+
+    // Scroll Progress in Essay Mode
+    window.addEventListener('scroll', () => {
+      if (essayView.classList.contains('active')) {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        progressIndicator.style.width = `${Math.min(100, Math.max(0, scrollPercent))}%`;
+      }
+    });
+
+    // Initialize Theme
+    const savedTheme = localStorage.getItem('ccd698_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateSlideDisplay(1);
+  </script>
+</body>
+</html>
