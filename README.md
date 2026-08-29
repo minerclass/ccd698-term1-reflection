@@ -2,7 +2,7 @@
 
 **Course**: CCD 698 &middot; Dissertation Research Seminar  
 **Term**: Summer 2026 (Term 1)  
-**Instructor**: Dr. Terri Jo Smith, Professor  
+**Instructor**: Dr. Terry Jo Smith, Professor<br>
 **Doctoral Candidate**: Micah J. Miner  
 **Institution**: National Louis University &middot; Ed.D. in Curriculum, Advocacy, and Policy  
 **Classification**: Public Academic Repository  
