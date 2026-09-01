@@ -7,15 +7,19 @@
   <meta name="author" content="Micah J. Miner">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23c9a857'/%3E%3Cpath d='M27 28h46v9H38v14h29v9H38v20H27z' fill='%230e1117'/%3E%3C/svg%3E">
   <title>CCD 698 Term 1 Reflection | Micah Miner</title>
+  <link rel="stylesheet" href="https://minerclass.github.io/tokens.css">
   <style>
     :root {
-      --bg: #0e1117;
-      --bg-surface: #161b22;
-      --bg-surface-elevated: #21262d;
+      /* Ground, ink and rules from the shared ecosystem tokens with
+         pre-adoption fallbacks. Accents stay local. */
+      --bg: var(--mjm-bg, #0e1117);
+      --bg-surface: var(--mjm-surface, #161b22);
+      --bg-surface-elevated: var(--mjm-surface-2, #21262d);
       --border: #30363d;
       --border-accent: #f0bd45;
-      --ink: #f0f6fc;
-      --ink-muted: #8b949e;
+      --ink: var(--mjm-ink, #f0f6fc);
+      --ink-muted: var(--mjm-muted, #8b949e);
+      --mjm-accent: var(--mjm-gold, #f0bd45);
       --ink-subtle: #6e7681;
       
       --gold: #f0bd45;
